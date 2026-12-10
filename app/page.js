@@ -6,7 +6,7 @@ import { HARGA, KEBIJAKAN_FOTO, PEMBAYARAN_AKTIF } from '@/lib/config';
 export default function Beranda() {
   const faq = [
     ['Perlu install aplikasi?', 'Nggak. Cukup buka di browser dan izinkan akses kamera.'],
-    ['Fotoku disimpan di mana?', KEBIJAKAN_FOTO],
+    ['Fotoku disimpan di mana?', <ul key="kebijakan" className="kebijakan">{KEBIJAKAN_FOTO.map((k) => <li key={k.judul}><strong>{k.judul}.</strong> {k.isi}</li>)}</ul>],
     ['Bayar nggak?', PEMBAYARAN_AKTIF ? `Frame polos gratis. Frame premium ${HARGA} per frame.` : 'Nggak. Semua frame gratis.'],
   ];
   return (
@@ -27,7 +27,7 @@ export default function Beranda() {
         </div>
         <h2>Sering ditanya</h2>
         {faq.map(([q, a]) => (
-          <details key={q}><summary>{q}</summary><p>{a}</p></details>
+          <details key={q}><summary>{q}</summary>{typeof a === 'string' ? <p>{a}</p> : a}</details>
         ))}
       </main>
     </>

@@ -17,6 +17,6 @@ export async function POST(req) {
   } catch (e) {
     if (e instanceof GalatSimpan) return Response.json({ pesan: e.message }, { status: e.status });
     console.error('simpan: gagal', e);
-    return Response.json({ pesan: 'Gagal menyimpan, coba lagi' }, { status: 500 });
+    return Response.json({ pesan: 'Gagal menyimpan, coba lagi', detail: String(e?.message ?? e).slice(0, 200) }, { status: 500 });
   }
 }

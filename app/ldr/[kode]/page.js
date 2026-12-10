@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import Header from '@/components/Header';
 import Camera from '@/components/Camera';
-import Strip from '@/components/Strip';
 import { ambilSesi, kirimKanan } from '@/lib/ldrClient';
 
 export default function LdrKanan() {
@@ -44,18 +43,14 @@ export default function LdrKanan() {
       <Header langkah={1} />
       <main>
         <h1>Giliran kamu, sisi kanan</h1>
-        <div className="kartu">
-          <strong>Foto dari pasanganmu</strong>
-          <Strip data={{ photos: sesi.kiri, partner: [null, null, null], frame: 'klasik', filter: 'Normal', stickers: [], caption: 'jauh tapi bareng' }} />
-          <p>Sisi kananmu akan mengisi bagian kosong ini.</p>
-        </div>
+        <p>Kolom kiri adalah foto pasanganmu. Kamu mengisi kolom kanan.</p>
         {photos ? (
           <div className="kartu">
             {!galat && <p role="status"><strong>Mengirim foto...</strong></p>}
             {galat && <><p role="alert"><strong>{galat}</strong></p><button type="button" className="btn utama" onClick={() => kirim(photos)}>Coba lagi</button></>}
           </div>
         ) : (
-          <Camera jumlah={3} onSelesai={(p) => { setPhotos(p); kirim(p); }} />
+          <Camera jumlah={3} kolase={{ frame: sesi.frame, sisi: 'kanan', lain: sesi.kiri }} onSelesai={(p) => { setPhotos(p); kirim(p); }} />
         )}
       </main>
     </>

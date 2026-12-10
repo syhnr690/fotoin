@@ -21,7 +21,7 @@ function Isi() {
     if (kode) {
       let hias = {};
       try { hias = JSON.parse(sessionStorage.getItem(`fotoin-ldr-hias-${kode}`) || '{}'); } catch {}
-      ambilSesi(kode).then((s) => setData(s?.kanan ? { frame: 'klasik', filter: 'Normal', stickers: ['Bintang', 'Hati'], caption: 'jauh tapi bareng', ...hias, photos: s.kiri, partner: s.kanan } : false)).catch(() => setData(false));
+      ambilSesi(kode).then((s) => setData(s?.kanan ? { frame: s.frame || 'klasik', filter: 'Normal', stickers: ['Bintang', 'Hati'], caption: 'jauh tapi bareng', ...hias, photos: s.kiri, partner: s.kanan } : false)).catch(() => setData(false));
     } else {
       const d = load();
       setData(d.photos.length ? d : false);
@@ -43,7 +43,7 @@ function Isi() {
       f.set('pin', pin);
       const r = await fetch('/api/simpan', { method: 'POST', body: f });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.pesan || 'Gagal menyimpan');
+      if (!r.ok) throw new Error(`${d.pesan || 'Gagal menyimpan'}${d.detail ? ` [${d.detail}]` : ''}`);
       try { localStorage.setItem('fotoin-nick', nick); } catch {}
       setStatus({ jenis: 'ok', teks: `Tersimpan di folder "${d.nick}".` });
     } catch (err) {

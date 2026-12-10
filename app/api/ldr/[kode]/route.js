@@ -7,7 +7,7 @@ export async function GET(_req, { params }) {
   const { kode } = await params;
   const s = await ambilSesi(kode);
   if (!s) return tidakAda();
-  return Response.json({ kiri: s.kiri, kanan: s.kanan, kedaluwarsa: s.kedaluwarsa });
+  return Response.json({ kiri: s.kiri, frame: s.frame || 'klasik', kanan: s.kanan, kedaluwarsa: s.kedaluwarsa });
 }
 
 // Pasangan mengirim foto sisi kanan.
@@ -22,6 +22,6 @@ export async function POST(req, { params }) {
     return Response.json({ ok: true });
   } catch (e) {
     console.error('ldr: gagal simpan kanan', e);
-    return Response.json({ pesan: 'Gagal menyimpan, coba lagi' }, { status: 500 });
+    return Response.json({ pesan: 'Gagal menyimpan, coba lagi', detail: String(e?.message ?? e).slice(0, 200) }, { status: 500 });
   }
 }

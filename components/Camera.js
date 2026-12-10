@@ -1,10 +1,14 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Pills from './Pills';
+import Strip from './Strip';
+import { geometri } from '@/lib/renderStrip';
 
 const tunggu = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
-export default function Camera({ jumlah, onSelesai }) {
+// kolase (opsional): { frame, sisi: 'kiri' | 'kanan', lain: foto sisi pasangan atau null }
+// Kalau diisi, preview kamera dipasang langsung di slot kolase frame, bukan di kotak terpisah.
+export default function Camera({ jumlah, onSelesai, kolase }) {
   const video = useRef(null);
   const stream = useRef(null);
   const audio = useRef(null);
@@ -93,26 +97,66 @@ export default function Camera({ jumlah, onSelesai }) {
 
   const sedang = hitung !== null || (photos.length > 0 && photos.length < jumlah);
 
+  const info = (
+    <>
+      {status === 'memuat' && <div className="info">Menyalakan kamera…</div>}
+      {status === 'gagal' && (
+        <div className="info" role="alert">
+          <strong>Kamera belum bisa dipakai</strong>
+          <p>Izinkan Kamera di pengaturan situs, lalu coba lagi.</p>
+          <button type="button" className="btn" onClick={buka}>Coba lagi</button>
+        </div>
+      )}
+    </>
+  );
+
+  let tampilan;
+  if (kolase) {
+    const g = geometri({ frame: kolase.frame, jumlah, dua: true });
+    const kosong = Array.from({ length: jumlah }, () => null);
+    const milik = Array.from({ length: jumlah }, (_, i) => photos[i] ?? null);
+    const lain = kolase.lain ?? kosong;
+    const data = {
+      frame: kolase.frame, filter: 'Normal', stickers: [], caption: '',
+      photos: kolase.sisi === 'kiri' ? milik : lain,
+      partner: kolase.sisi === 'kiri' ? lain : milik,
+    };
+    const aktif = Math.min(photos.length, jumlah - 1);
+    const s = g.slot(kolase.sisi, aktif);
+    const selesai = photos.length >= jumlah;
+    const pos = { left: `${((s.x + 3) / g.W) * 100}%`, top: `${((s.y + 3) / g.H) * 100}%`, width: `${((s.w - 6) / g.W) * 100}%`, height: `${((s.h - 6) / g.H) * 100}%` };
+    tampilan = (
+      <div className="kolase">
+        <Strip data={data} />
+        <div className="kolase-slot" style={{ ...pos, display: selesai ? 'none' : 'block' }}>
+          <video ref={video} playsInline muted />
+          {hitung !== null && <div className="hitung kecil" role="timer" aria-live="assertive">{hitung}</div>}
+        </div>
+        {info}
+      </div>
+    );
+  } else {
+    tampilan = (
+      <>
+        <div className="kamera">
+          <video ref={video} playsInline muted />
+          {hitung !== null && <div className="hitung" role="timer" aria-live="assertive">{hitung}</div>}
+          {status === 'siap' && <div className="nomor">Foto {Math.min(photos.length + 1, jumlah)} dari {jumlah}</div>}
+          {info}
+        </div>
+        <div className="slot">
+          {Array.from({ length: jumlah }, (_, i) =>
+            photos[i] ? <img key={i} src={photos[i]} alt={`Foto ${i + 1}`} /> : <div key={i}>{i + 1}</div>
+          )}
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
-      <div className="kamera">
-        <video ref={video} playsInline muted />
-        {hitung !== null && <div className="hitung" role="timer" aria-live="assertive">{hitung}</div>}
-        {status === 'siap' && <div className="nomor">Foto {Math.min(photos.length + 1, jumlah)} dari {jumlah}</div>}
-        {status === 'memuat' && <div className="info">Menyalakan kamera…</div>}
-        {status === 'gagal' && (
-          <div className="info" role="alert">
-            <strong>Kamera belum bisa dipakai</strong>
-            <p>Izinkan Kamera di pengaturan situs, lalu coba lagi.</p>
-            <button type="button" className="btn" onClick={buka}>Coba lagi</button>
-          </div>
-        )}
-      </div>
-      <div className="slot">
-        {Array.from({ length: jumlah }, (_, i) =>
-          photos[i] ? <img key={i} src={photos[i]} alt={`Foto ${i + 1}`} /> : <div key={i}>{i + 1}</div>
-        )}
-      </div>
+      {tampilan}
+      {kolase && status === 'siap' && <p role="status"><strong>Foto {Math.min(photos.length + 1, jumlah)} dari {jumlah}</strong></p>}
       <Pills label="Timer" options={[3, 5, 10].map((v) => ({ value: v, text: `${v} dtk` }))} isOn={(v) => v === timer} onPick={setTimer} />
       <Pills label="Bunyi" options={[{ value: 'bip', text: 'Bunyi bip' }]} isOn={() => bip} onPick={() => setBip(!bip)} />
       <div className="bar">

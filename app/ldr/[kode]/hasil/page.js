@@ -11,14 +11,15 @@ export default function LdrHasil() {
   const { kode } = useParams();
   const [sesi, setSesi] = useState(undefined);
   const [file, setFile] = useState(null);
-  const [hias, setHias] = useState({ frame: 'klasik', filter: 'Normal', stickers: ['Bintang', 'Hati'], caption: 'jauh tapi bareng' });
-  const ubah = (patch) => setHias((h) => {
+  const [pilih, setPilih] = useState({}); // hanya yang diubah user; sisanya default (frame dari sesi)
+  const hias = { frame: sesi?.frame || 'klasik', filter: 'Normal', stickers: ['Bintang', 'Hati'], caption: 'jauh tapi bareng', ...pilih };
+  const ubah = (patch) => setPilih((h) => {
     const baru = { ...h, ...patch };
     try { sessionStorage.setItem(`fotoin-ldr-hias-${kode}`, JSON.stringify(baru)); } catch {}
     return baru;
   });
   useEffect(() => {
-    try { const t = sessionStorage.getItem(`fotoin-ldr-hias-${kode}`); if (t) setHias((h) => ({ ...h, ...JSON.parse(t) })); } catch {}
+    try { const t = sessionStorage.getItem(`fotoin-ldr-hias-${kode}`); if (t) setPilih(JSON.parse(t)); } catch {}
   }, [kode]);
 
   // Cek ulang tiap 5 detik sampai pasangan selesai foto.

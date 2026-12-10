@@ -8,14 +8,15 @@ import { kirimKiri } from '@/lib/ldrClient';
 
 export default function LdrKirim() {
   const [photos, setPhotos] = useState(null);
+  const [frame, setFrame] = useState('klasik');
   const [kode, setKode] = useState(null);
   const [galat, setGalat] = useState('');
   const [salin, setSalin] = useState(false);
   const jalan = useRef(false);
 
-  function kirimLagi(p) {
+  function kirimLagi(p, fr = frame) {
     setGalat('');
-    kirimKiri(p).then((d) => setKode(d.kode)).catch((e) => setGalat(e.message));
+    kirimKiri(p, fr).then((d) => setKode(d.kode)).catch((e) => setGalat(e.message));
   }
 
   useEffect(() => {
@@ -23,8 +24,11 @@ export default function LdrKirim() {
     jalan.current = true;
     let p = [];
     try { p = JSON.parse(sessionStorage.getItem('fotoin-ldr') || '[]'); } catch {}
+    let fr = 'klasik';
+    try { fr = sessionStorage.getItem('fotoin-ldr-frame') || 'klasik'; } catch {}
     setPhotos(p);
-    if (p.length === 3) kirimLagi(p);
+    setFrame(fr);
+    if (p.length === 3) kirimLagi(p, fr);
   }, []);
 
   const link = kode && typeof window !== 'undefined' ? `${SITE_URL || window.location.origin}/ldr/${kode}` : '';
@@ -40,7 +44,7 @@ export default function LdrKirim() {
       <main>
         <h1>Sisi kamu beres</h1>
         {photos?.length === 3 && (
-          <Strip data={{ photos, partner: [null, null, null], frame: 'klasik', filter: 'Normal', stickers: [], caption: 'jauh tapi bareng' }} />
+          <Strip data={{ photos, partner: [null, null, null], frame, filter: 'Normal', stickers: [], caption: 'jauh tapi bareng' }} />
         )}
         {photos && photos.length !== 3 && (
           <div className="kartu"><p role="status">Belum ada foto sisi kamu.</p><Link className="btn utama" href="/ldr">Mulai foto</Link></div>
