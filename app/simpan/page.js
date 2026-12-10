@@ -19,7 +19,9 @@ function Isi() {
 
   useEffect(() => {
     if (kode) {
-      ambilSesi(kode).then((s) => setData(s?.kanan ? { photos: s.kiri, partner: s.kanan, frame: 'klasik', filter: 'Normal', stickers: ['Bintang', 'Hati'], caption: 'jauh tapi bareng' } : false)).catch(() => setData(false));
+      let hias = {};
+      try { hias = JSON.parse(sessionStorage.getItem(`fotoin-ldr-hias-${kode}`) || '{}'); } catch {}
+      ambilSesi(kode).then((s) => setData(s?.kanan ? { frame: 'klasik', filter: 'Normal', stickers: ['Bintang', 'Hati'], caption: 'jauh tapi bareng', ...hias, photos: s.kiri, partner: s.kanan } : false)).catch(() => setData(false));
     } else {
       const d = load();
       setData(d.photos.length ? d : false);

@@ -4,12 +4,22 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import Header from '@/components/Header';
 import Strip from '@/components/Strip';
+import Hiasan from '@/components/Hiasan';
 import { ambilSesi } from '@/lib/ldrClient';
 
 export default function LdrHasil() {
   const { kode } = useParams();
   const [sesi, setSesi] = useState(undefined);
   const [file, setFile] = useState(null);
+  const [hias, setHias] = useState({ frame: 'klasik', filter: 'Normal', stickers: ['Bintang', 'Hati'], caption: 'jauh tapi bareng' });
+  const ubah = (patch) => setHias((h) => {
+    const baru = { ...h, ...patch };
+    try { sessionStorage.setItem(`fotoin-ldr-hias-${kode}`, JSON.stringify(baru)); } catch {}
+    return baru;
+  });
+  useEffect(() => {
+    try { const t = sessionStorage.getItem(`fotoin-ldr-hias-${kode}`); if (t) setHias((h) => ({ ...h, ...JSON.parse(t) })); } catch {}
+  }, [kode]);
 
   // Cek ulang tiap 5 detik sampai pasangan selesai foto.
   useEffect(() => {
@@ -58,7 +68,8 @@ export default function LdrHasil() {
       <Header langkah={3} />
       <main>
         <h1>Strip berdua jadi!</h1>
-        <Strip data={{ photos: sesi.kiri, partner: sesi.kanan, frame: 'klasik', filter: 'Normal', stickers: ['Bintang', 'Hati'], caption: 'jauh tapi bareng' }} onReady={siap} />
+        <Strip data={{ photos: sesi.kiri, partner: sesi.kanan, ...hias }} onReady={siap} />
+        <Hiasan data={hias} ubah={ubah} />
         <div className="baris">
           <button type="button" className="btn utama" disabled={!file} onClick={unduh}>Unduh PNG</button>
           <button type="button" className="btn" disabled={!file} onClick={() => window.print()}>Cetak</button>
