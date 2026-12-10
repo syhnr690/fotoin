@@ -88,3 +88,7 @@ tidak dipakai karena tidak punya kuota di My Drive pribadi. Refresh token bisa d
 OAuth 2.0 Playground (centang "Use your own OAuth credentials"). Selama app OAuth berstatus
 "Testing", refresh token kedaluwarsa 7 hari; ubah ke "In production" supaya awet.
 Sesi LDR sementara tetap di Vercel Blob; hanya strip jadi yang masuk Drive.
+
+Opsional: isi env `NEXT_PUBLIC_SITE_URL` (mis. `https://fotoin.vercel.app`, tanpa `/` di akhir) supaya link LDR
+yang dibagikan selalu memakai domain production, bukan URL preview/branch yang diproteksi login Vercel.
+Env ini dibaca saat build, jadi perlu redeploy setelah mengubahnya.

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Strip from '@/components/Strip';
-import { MASA_LINK } from '@/lib/config';
+import { MASA_LINK, SITE_URL } from '@/lib/config';
 import { kirimKiri } from '@/lib/ldrClient';
 
 export default function LdrKirim() {
@@ -27,7 +27,7 @@ export default function LdrKirim() {
     if (p.length === 3) kirimLagi(p);
   }, []);
 
-  const link = kode && typeof window !== 'undefined' ? `${window.location.origin}/ldr/${kode}` : '';
+  const link = kode && typeof window !== 'undefined' ? `${SITE_URL || window.location.origin}/ldr/${kode}` : '';
   const bisaBagikan = link && typeof navigator.share === 'function';
 
   async function salinLink() {
