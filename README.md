@@ -65,7 +65,7 @@ lib/
 
 LDR menyimpan foto di Vercel Blob. Di lokal tanpa token, sesi disimpan di folder `.ldr-data`
 (tidak ikut git). Di Vercel: buat Blob store (Storage > Blob, tipe private) dan hubungkan ke project,
-sehingga `BLOB_READ_WRITE_TOKEN` terisi otomatis. Tanpa itu, LDR gagal menyimpan di Vercel.
+sehingga `BLOB_STORE_ID` (atau `BLOB_READ_WRITE_TOKEN`) terisi otomatis. Tanpa itu, LDR gagal menyimpan di Vercel.
 Link LDR berlaku `MASA_LINK_JAM` jam (`lib/config.js`); file lama belum dihapus otomatis.
 
 ## Simpan ke Google Drive (nickname + PIN)
