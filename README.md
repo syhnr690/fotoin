@@ -55,7 +55,7 @@ lib/
 
 ## Sebelum rilis
 
-- Isi `lib/config.js` (kebijakan foto, masa berlaku link).
+- Cek teks `KEBIJAKAN_FOTO` di `lib/config.js` dan tambahkan kontak pengelola.
 - Frame premium sekarang digambar di browser, jadi orang yang paham teknis bisa mengakalinya.
   Kalau itu penting, di tahap 3 gambar file tanpa tanda "CONTOH" di server setelah lunas.
 - Tampilan beranda masih lebih sederhana daripada desain canvas (belum ada stiker hiasan,
