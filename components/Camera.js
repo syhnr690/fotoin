@@ -6,7 +6,8 @@ import { geometri } from '@/lib/renderStrip';
 
 const tunggu = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
-// kolase (opsional): { frame, sisi: 'kiri' | 'kanan', lain: foto sisi pasangan atau null }
+// kolase (opsional): { frame, sisi: 'kiri' | 'kanan', lain: foto sisi pasangan atau null } untuk LDR (dua kolom),
+// atau { frame } saja untuk Mode Langsung (satu kolom).
 // Kalau diisi, preview kamera dipasang langsung di slot kolase frame, bukan di kotak terpisah.
 export default function Camera({ jumlah, onSelesai, kolase }) {
   const video = useRef(null);
@@ -112,15 +113,18 @@ export default function Camera({ jumlah, onSelesai, kolase }) {
 
   let tampilan;
   if (kolase) {
-    const g = geometri({ frame: kolase.frame, jumlah, dua: true });
+    const dua = !!kolase.sisi;
+    const g = geometri({ frame: kolase.frame, jumlah, dua });
     const kosong = Array.from({ length: jumlah }, () => null);
     const milik = Array.from({ length: jumlah }, (_, i) => photos[i] ?? null);
     const lain = kolase.lain ?? kosong;
-    const data = {
-      frame: kolase.frame, filter: 'Normal', stickers: [], caption: '',
-      photos: kolase.sisi === 'kiri' ? milik : lain,
-      partner: kolase.sisi === 'kiri' ? lain : milik,
-    };
+    const data = { frame: kolase.frame, filter: 'Normal', stickers: [], caption: '' };
+    if (dua) {
+      data.photos = kolase.sisi === 'kiri' ? milik : lain;
+      data.partner = kolase.sisi === 'kiri' ? lain : milik;
+    } else {
+      data.photos = milik;
+    }
     const aktif = Math.min(photos.length, jumlah - 1);
     const s = g.slot(kolase.sisi, aktif);
     const selesai = photos.length >= jumlah;
