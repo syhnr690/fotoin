@@ -13,7 +13,7 @@ export default function Hiasan({ data, ubah }) {
   const pilihFrame = (frame) => ubah({ frame });
   return (
     <div className="kartu">
-      <Pills label="Menu hias" options={opsi(['Frame', 'Filter', 'Stiker', 'Teks'])} isOn={(v) => v === tab} onPick={setTab} />
+      <Pills label="Menu edit" options={opsi(['Frame', 'Filter', 'Stiker', 'Teks'])} isOn={(v) => v === tab} onPick={setTab} />
       {tab === 'Frame' && (PEMBAYARAN_AKTIF ? (
         <>
           <strong>Gratis</strong>

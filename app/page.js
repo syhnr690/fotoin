@@ -4,10 +4,10 @@ import { FRAMES } from '@/lib/frames';
 import { HARGA, KEBIJAKAN_FOTO, PEMBAYARAN_AKTIF, TAGLINE } from '@/lib/config';
 
 const POIN = [
-  ['Tanpa antre', 'Nggak perlu nunggu giliran di depan box. Cukup buka di HP kamu.'],
-  ['Foto di mana aja', 'Pojok kafe, dekat jendela, atau tangga. Interior sekitar jadi latar fotomu, nggak terbatas di dalam box.'],
-  ['Tanpa install', 'Langsung dari browser. Izinkan kamera, lalu jepret.'],
-  ['Gratis', 'Versi pertama ini gratis, semua frame bisa kamu pakai.'],
+  ['Tanpa antre', 'Nggak perlu nunggu giliran di depan box. Cukup buka di HP kamu.', 'lemon'],
+  ['Foto di mana aja', 'Pojok kafe, dekat jendela, atau tangga. Interior sekitar jadi latar fotomu, nggak terbatas di dalam box.', 'mint'],
+  ['Tanpa install', 'Langsung dari browser. Izinkan kamera, lalu jepret.', 'peri'],
+  ['Gratis', 'Versi pertama ini gratis, semua frame bisa kamu pakai.', 'koral'],
 ];
 
 export default function Beranda() {
@@ -22,19 +22,19 @@ export default function Beranda() {
       <Header />
       <main className="hero">
         <h1>Photobooth <span className="stabilo">tanpa antre.</span></h1>
-        <p>{TAGLINE} Cukup pakai HP kamu: jepret photo strip, hias sesukamu, simpan.</p>
+        <p>{TAGLINE} Cukup pakai HP kamu: jepret photo strip, edit sesukamu, simpan.</p>
         <div className="baris">
           <Link className="btn utama" href="/mode">Mulai foto</Link>
         </div>
         <div className="kisi">
-          {POIN.map(([judul, isi]) => (
-            <div key={judul} className="kartu"><strong>{judul}</strong><span>{isi}</span></div>
+          {POIN.map(([judul, isi, warna]) => (
+            <div key={judul} className={`kartu ${warna}`}><strong>{judul}</strong><span>{isi}</span></div>
           ))}
         </div>
         <h2>Pilih frame-mu</h2>
         <div className="kisi">
           {FRAMES.map((f) => (
-            <div key={f.id} className="kartu"><strong>{f.nama}</strong><span>{PEMBAYARAN_AKTIF && f.premium ? `Premium, ${HARGA}` : 'Gratis'}</span></div>
+            <div key={f.id} className={`kartu frame-${f.id}`}><strong>{f.nama}</strong><span>{PEMBAYARAN_AKTIF && f.premium ? `Premium, ${HARGA}` : 'Gratis'}</span></div>
           ))}
         </div>
         <div className="kartu ldr">

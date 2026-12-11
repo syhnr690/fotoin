@@ -25,7 +25,7 @@ export default function Bayar() {
       <main>
         <h1>Buka frame {frame.nama}</h1>
         <Strip data={{ ...data, watermark: true }} />
-        <div className="kartu">
+        <div className="kartu lembut-lemon">
           <p>{HARGA} untuk frame ini, dipakai di strip yang sekarang. Tanpa daftar akun.</p>
           <div className="qris">[KODE QRIS]</div>
           <p role="status"><strong>Pembayaran belum aktif.</strong></p>

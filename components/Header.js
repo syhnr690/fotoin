@@ -6,7 +6,7 @@ export default function Header({ langkah }) {
       <Link href="/" className="logo">fotoin<span>.</span></Link>
       {langkah && (
         <ol className="langkah">
-          {['Jepret', 'Hias', 'Simpan'].map((t, i) => (
+          {['Jepret', 'Edit', 'Simpan'].map((t, i) => (
             <li key={t} className={i + 1 === langkah ? 'aktif' : ''} aria-current={i + 1 === langkah ? 'step' : undefined}>
               {i + 1}<span> {t}</span>
             </li>

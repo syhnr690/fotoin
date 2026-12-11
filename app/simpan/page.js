@@ -61,7 +61,7 @@ function Isi() {
       <main>
         <h1>Simpan ke folder kamu</h1>
         <Strip data={data} onReady={siap} />
-        <form className="kartu" onSubmit={kirim}>
+        <form className={`kartu ${status.jenis === 'ok' ? 'lembut-mint' : status.jenis === 'galat' ? 'lembut-koral' : 'lembut-peri'}`} onSubmit={kirim}>
           <label><strong>Nickname</strong>
             <input type="text" required minLength={3} maxLength={20} autoComplete="nickname" value={nick} onChange={(e) => setNick(e.target.value)} />
           </label>

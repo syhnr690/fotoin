@@ -23,7 +23,7 @@ export default function LdrKanan() {
   if (sesi === undefined) return <><Header /><main><p role="status">Memuat...</p></main></>;
   if (sesi === null) {
     return (
-      <><Header /><main><div className="kartu">
+      <><Header /><main><div className="kartu lembut-koral">
         <h2>Link tidak bisa dibuka</h2>
         <p>{galat || 'Link tidak ditemukan atau sudah kedaluwarsa.'}</p>
         <Link className="btn utama" href="/mode">Mulai foto sendiri</Link>
@@ -32,7 +32,7 @@ export default function LdrKanan() {
   }
   if (sesi.kanan) {
     return (
-      <><Header /><main><div className="kartu">
+      <><Header /><main><div className="kartu lembut-mint">
         <h2>Sisi kanan sudah diisi</h2>
         <Link className="btn utama" href={`/ldr/${kode}/hasil`}>Lihat strip berdua</Link>
       </div></main></>
@@ -45,7 +45,7 @@ export default function LdrKanan() {
         <h1>Giliran kamu, sisi kanan</h1>
         <p>Kolom kiri adalah foto pasanganmu. Kamu mengisi kolom kanan.</p>
         {photos ? (
-          <div className="kartu">
+          <div className={`kartu ${galat ? 'lembut-koral' : 'lembut-lemon'}`}>
             {!galat && <p role="status"><strong>Mengirim foto...</strong></p>}
             {galat && <><p role="alert"><strong>{galat}</strong></p><button type="button" className="btn utama" onClick={() => kirim(photos)}>Coba lagi</button></>}
           </div>

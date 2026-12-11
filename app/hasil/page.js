@@ -45,7 +45,7 @@ export default function Hasil() {
           <button type="button" className="btn" disabled={!file} onClick={() => window.print()}>Cetak</button>
           {bisaBagikan && <button type="button" className="btn" onClick={() => navigator.share({ files: [file] }).catch(() => {})}>Bagikan</button>}
           <Link className="btn" href="/simpan">Simpan ke folder</Link>
-          <Link className="btn" href="/hias">Hias lagi</Link>
+          <Link className="btn" href="/hias">Edit lagi</Link>
           <Link className="btn" href="/mode">Foto lagi</Link>
         </div>
       </main>

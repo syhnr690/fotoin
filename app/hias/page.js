@@ -23,7 +23,7 @@ export default function Hias() {
     <>
       <Header langkah={2} />
       <main className="hias">
-        <h1>Hias strip kamu</h1>
+        <h1>Edit strip kamu</h1>
         <Strip data={{ ...data, watermark: premium }} />
         <Hiasan data={data} ubah={ubah} />
         <div className="bar">

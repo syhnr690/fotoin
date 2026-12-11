@@ -47,10 +47,10 @@ export default function LdrKirim() {
           <Strip data={{ photos, partner: [null, null, null], frame, filter: 'Normal', stickers: [], caption: 'jauh tapi bareng' }} />
         )}
         {photos && photos.length !== 3 && (
-          <div className="kartu"><p role="status">Belum ada foto sisi kamu.</p><Link className="btn utama" href="/ldr">Mulai foto</Link></div>
+          <div className="kartu lembut-lemon"><p role="status">Belum ada foto sisi kamu.</p><Link className="btn utama" href="/ldr">Mulai foto</Link></div>
         )}
         {photos?.length === 3 && (
-          <div className="kartu">
+          <div className={`kartu ${kode ? 'lembut-mint' : galat ? 'lembut-koral' : 'lembut-lemon'}`}>
             {!kode && !galat && <p role="status"><strong>Menyimpan dan membuat link...</strong></p>}
             {galat && (
               <>

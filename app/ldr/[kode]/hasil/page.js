@@ -49,7 +49,7 @@ export default function LdrHasil() {
   if (sesi === undefined) return <><Header /><main><p role="status">Memuat...</p></main></>;
   if (sesi === null) {
     return (
-      <><Header /><main><div className="kartu">
+      <><Header /><main><div className="kartu lembut-koral">
         <h2>Link tidak bisa dibuka</h2>
         <p>Link tidak ditemukan atau sudah kedaluwarsa.</p>
         <Link className="btn utama" href="/mode">Mulai foto sendiri</Link>
@@ -58,7 +58,7 @@ export default function LdrHasil() {
   }
   if (!sesi.kanan) {
     return (
-      <><Header /><main><div className="kartu">
+      <><Header /><main><div className="kartu lembut-lemon">
         <h2>Menunggu pasanganmu</h2>
         <p role="status">Halaman ini otomatis berubah begitu pasanganmu selesai foto.</p>
       </div></main></>
