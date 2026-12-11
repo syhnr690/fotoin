@@ -1,7 +1,7 @@
 :root { --ink:#17131F; --bg:#F4F1FF; --coral:#FF6B57; --lemon:#FFD84D; --peri:#B9B4FF; --mint:#A8E6CF; --garis:2px solid var(--ink); --bayang:5px 5px 0 var(--ink); }
 * { box-sizing:border-box; }
-body { margin:0; font-family:'DM Sans',sans-serif; color:var(--ink); background-color:var(--bg); background-image:radial-gradient(#C9C2F5 2px,transparent 2px); background-size:22px 22px; overflow-x:clip; }
-h1,h2,h3,.logo { font-family:'Bricolage Grotesque',sans-serif; }
+body { margin:0; font-family:var(--font-dm),sans-serif; color:var(--ink); background-color:var(--bg); background-image:radial-gradient(#C9C2F5 2px,transparent 2px); background-size:22px 22px; overflow-x:clip; }
+h1,h2,h3,.logo { font-family:var(--font-bricolage),sans-serif; }
 h1 { font-size:34px; line-height:1.1; margin:0; text-align:center; }
 h2 { font-size:32px; margin:0; text-align:center; }
 p { line-height:1.5; margin:0; }
@@ -17,7 +17,7 @@ a { color:var(--ink); }
 .langkah li.aktif { background:var(--lemon); text-decoration:underline; }
 
 main { max-width:900px; margin:0 auto; padding:24px 16px; display:flex; flex-direction:column; align-items:center; gap:16px; }
-.btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; background:#fff; color:var(--ink); border:var(--garis); border-radius:12px; box-shadow:var(--bayang); font:700 17px 'DM Sans',sans-serif; text-decoration:none; cursor:pointer; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; background:#fff; color:var(--ink); border:var(--garis); border-radius:12px; box-shadow:var(--bayang); font:700 17px var(--font-dm),sans-serif; text-decoration:none; cursor:pointer; }
 .btn.utama { background:var(--coral); }
 .btn:disabled { opacity:.5; cursor:default; }
 .bar { position:sticky; bottom:0; align-self:stretch; display:flex; flex-wrap:wrap; justify-content:center; gap:14px; padding:12px 4px 16px; background:var(--bg); z-index:3; }
@@ -25,12 +25,12 @@ main { max-width:900px; margin:0 auto; padding:24px 16px; display:flex; flex-dir
 .kartu { width:100%; max-width:560px; background:#fff; border:var(--garis); border-radius:18px; box-shadow:var(--bayang); padding:16px; display:flex; flex-direction:column; gap:12px; text-align:center; }
 
 .pills { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
-.pills button { min-height:44px; padding:0 14px; border:var(--garis); border-radius:10px; background:#fff; color:var(--ink); font:700 15px 'DM Sans',sans-serif; cursor:pointer; }
+.pills button { min-height:44px; padding:0 14px; border:var(--garis); border-radius:10px; background:#fff; color:var(--ink); font:700 15px var(--font-dm),sans-serif; cursor:pointer; }
 .pills button[aria-pressed='true'] { background:var(--lemon); box-shadow:3px 3px 0 var(--ink); }
 
 .kamera { position:relative; width:100%; max-width:560px; aspect-ratio:4/3; border:var(--garis); border-radius:20px; box-shadow:var(--bayang); overflow:hidden; background:var(--peri); }
-.kamera video { width:100%; height:100%; object-fit:cover; transform:scaleX(-1); }
-.hitung { position:absolute; top:12px; right:12px; width:64px; height:64px; border-radius:50%; border:var(--garis); background:var(--lemon); display:flex; align-items:center; justify-content:center; font:800 36px 'Bricolage Grotesque',sans-serif; }
+.kamera video { width:100%; height:100%; object-fit:cover; }
+.hitung { position:absolute; top:12px; right:12px; width:64px; height:64px; border-radius:50%; border:var(--garis); background:var(--lemon); display:flex; align-items:center; justify-content:center; font:800 36px var(--font-bricolage),sans-serif; }
 .nomor { position:absolute; left:12px; bottom:12px; background:#fff; border:var(--garis); border-radius:10px; padding:6px 12px; font-weight:700; }
 .info { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:16px; text-align:center; background:#fff; }
 .slot { display:flex; gap:8px; }
@@ -39,7 +39,7 @@ main { max-width:900px; margin:0 auto; padding:24px 16px; display:flex; flex-dir
 
 .strip { max-width:100%; max-height:70vh; border:var(--garis); box-shadow:var(--bayang); }
 .hias .strip { max-height:40vh; }
-input[type='text'] { width:100%; min-height:48px; padding:0 14px; border:var(--garis); border-radius:10px; font:500 17px 'DM Sans',sans-serif; }
+input[type='text'] { width:100%; min-height:48px; padding:0 14px; border:var(--garis); border-radius:10px; font:500 17px var(--font-dm),sans-serif; }
 .qris { width:200px; height:200px; align-self:center; border:2px dashed var(--ink); border-radius:14px; display:flex; align-items:center; justify-content:center; font-weight:700; }
 
 .hero { padding-top:48px; text-align:center; gap:20px; }
@@ -57,8 +57,21 @@ details p { padding:0 18px 16px; }
 .kolase { position:relative; display:inline-block; line-height:0; max-width:100%; }
 .kolase .strip { display:block; }
 .kolase-slot { position:absolute; overflow:hidden; background:var(--peri); }
-.kolase-slot video { width:100%; height:100%; object-fit:cover; transform:scaleX(-1); display:block; }
+.kolase-slot video { width:100%; height:100%; object-fit:cover; display:block; }
+video.cermin { transform:scaleX(-1); } /* hanya kamera depan */
 .kolase .info { line-height:1.4; }
 .hitung.kecil { top:6px; right:6px; width:44px; height:44px; font-size:24px; }
 
 .kebijakan { text-align:left; padding-left:20px; display:flex; flex-direction:column; gap:8px; margin:8px 0 0; }
+
+.kisi .kartu span { line-height:1.4; }
+.kartu.ldr { background:var(--peri); align-items:center; }
+.kaki { margin-top:24px; display:flex; flex-direction:column; align-items:center; gap:4px; font-weight:700; text-align:center; }
+.kaki .logo { font-size:30px; min-height:0; }
+
+/* tombol kamera: putar dan flash, di pojok kanan bawah preview */
+.kontrol { position:absolute; right:8px; bottom:8px; display:flex; gap:8px; z-index:2; line-height:0; }
+.bulat { width:48px; height:48px; padding:0; border:var(--garis); border-radius:50%; background:#fff; color:var(--ink); box-shadow:3px 3px 0 var(--ink); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
+.bulat.aktif { background:#FFD84D; }
+.bulat:disabled { opacity:.5; cursor:default; }
+.flash-layar { position:fixed; inset:0; background:#fff; z-index:9999; pointer-events:none; }
