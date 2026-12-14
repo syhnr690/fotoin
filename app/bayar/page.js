@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Strip from '@/components/Strip';
 import BelumAdaFoto from '@/components/BelumAdaFoto';
+import { MaskotMata } from '@/components/ToonMascot';
 import { getFrame } from '@/lib/frames';
 import { HARGA, PEMBAYARAN_AKTIF } from '@/lib/config';
 import { redirect } from 'next/navigation';
@@ -23,13 +24,25 @@ export default function Bayar() {
     <>
       <Header langkah={3} />
       <main>
-        <h1>Buka frame {frame.nama}</h1>
+        <div className="hasil-kepala">
+          <MaskotMata />
+          <h1>Buka frame {frame.nama}</h1>
+        </div>
         <Strip data={{ ...data, watermark: true }} />
-        <div className="kartu lembut-lemon">
-          <p>{HARGA} untuk frame ini, dipakai di strip yang sekarang. Tanpa daftar akun.</p>
-          <div className="qris">[KODE QRIS]</div>
-          <p role="status"><strong>Pembayaran belum aktif.</strong></p>
-          <Link className="btn" href="/hias" onClick={() => save({ frame: 'klasik' })}>Pakai frame gratis</Link>
+        <div className="kartu lembut-lemon kartu-bento">
+          <div className="kartu-kepala">
+            <span>Frame premium</span>
+            <span>{HARGA}</span>
+          </div>
+          <div className="kartu-isi">
+            <p>{HARGA} untuk frame ini, dipakai di strip yang sekarang. Tanpa daftar akun.</p>
+            <div className="qris">[KODE QRIS]</div>
+            <p role="status"><strong>Pembayaran belum aktif.</strong></p>
+            <Link className="btn penuh" href="/hias" onClick={() => save({ frame: 'klasik' })}>
+              <span>Pakai frame gratis</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </div>
       </main>
     </>

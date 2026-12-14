@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Strip from '@/components/Strip';
+import { MaskotLdr, MaskotMata } from '@/components/ToonMascot';
 import { MASA_LINK, SITE_URL } from '@/lib/config';
 import { kirimKiri } from '@/lib/ldrClient';
 
@@ -42,34 +43,53 @@ export default function LdrKirim() {
     <>
       <Header langkah={1} />
       <main>
-        <h1>Sisi kamu beres</h1>
+        <div className="hasil-kepala">
+          <MaskotLdr />
+          <h1>Sisi kamu beres</h1>
+        </div>
         {photos?.length === 3 && (
           <Strip data={{ photos, partner: [null, null, null], frame, filter: 'Normal', stickers: [], caption: 'jauh tapi bareng' }} />
         )}
         {photos && photos.length !== 3 && (
-          <div className="kartu lembut-lemon"><p role="status">Belum ada foto sisi kamu.</p><Link className="btn utama" href="/ldr">Mulai foto</Link></div>
+          <div className="kartu lembut-lemon kartu-bento">
+            <div className="kartu-kepala">
+              <span>Mode LDR</span>
+              <span>Kosong</span>
+            </div>
+            <div className="kartu-isi">
+              <div className="hasil-kepala"><MaskotMata /></div>
+              <p role="status">Belum ada foto sisi kamu.</p>
+              <Link className="btn utama penuh" href="/ldr"><span>Mulai foto</span><span aria-hidden="true">↗</span></Link>
+            </div>
+          </div>
         )}
         {photos?.length === 3 && (
-          <div className={`kartu ${kode ? 'lembut-mint' : galat ? 'lembut-koral' : 'lembut-lemon'}`}>
-            {!kode && !galat && <p role="status"><strong>Menyimpan dan membuat link...</strong></p>}
-            {galat && (
-              <>
-                <p role="alert"><strong>{galat}</strong></p>
-                <button type="button" className="btn utama" onClick={() => kirimLagi(photos)}>Coba lagi</button>
-              </>
-            )}
-            {kode && (
-              <>
-                <p>Kirim link ini ke pasanganmu. Link berlaku {MASA_LINK}.</p>
-                <p><strong>{link}</strong></p>
-                <div className="baris">
-                  <button type="button" className="btn utama" onClick={salinLink}>{salin ? 'Tersalin!' : 'Salin link'}</button>
-                  {bisaBagikan && <button type="button" className="btn" onClick={() => navigator.share({ url: link }).catch(() => {})}>Bagikan</button>}
-                  <Link className="btn" href={`/ldr/${kode}/hasil`}>Lihat hasil</Link>
-                </div>
-              </>
-            )}
-            <Link className="btn" href="/ldr">Foto ulang</Link>
+          <div className={`kartu kartu-bento ${kode ? 'lembut-mint' : galat ? 'lembut-koral' : 'lembut-lemon'}`}>
+            <div className={`kartu-kepala ${kode ? 'mint' : galat ? 'koral' : ''}`}>
+              <span>Kirim ke pasangan</span>
+              <span>{MASA_LINK}</span>
+            </div>
+            <div className="kartu-isi">
+              {!kode && !galat && <p role="status"><strong>Menyimpan dan membuat link...</strong></p>}
+              {galat && (
+                <>
+                  <p role="alert"><strong>{galat}</strong></p>
+                  <button type="button" className="btn utama" onClick={() => kirimLagi(photos)}>Coba lagi</button>
+                </>
+              )}
+              {kode && (
+                <>
+                  <p>Kirim link ini ke pasanganmu. Link berlaku {MASA_LINK}.</p>
+                  <p><strong>{link}</strong></p>
+                  <div className="baris">
+                    <button type="button" className="btn utama" onClick={salinLink}>{salin ? 'Tersalin!' : 'Salin link'}</button>
+                    {bisaBagikan && <button type="button" className="btn" onClick={() => navigator.share({ url: link }).catch(() => {})}>Bagikan</button>}
+                    <Link className="btn lemon" href={`/ldr/${kode}/hasil`}>Lihat hasil <span aria-hidden="true">↗</span></Link>
+                  </div>
+                </>
+              )}
+              <Link className="btn" href="/ldr">Foto ulang</Link>
+            </div>
           </div>
         )}
       </main>

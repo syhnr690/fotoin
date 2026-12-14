@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Pills from './Pills';
 import Strip from './Strip';
+import { MaskotMata } from './ToonMascot';
 import { geometri } from '@/lib/renderStrip';
 
 const tunggu = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -203,9 +204,15 @@ export default function Camera({ jumlah, onSelesai, kolase }) {
 
   const info = (
     <>
-      {status === 'memuat' && <div className="info">Menyalakan kamera…</div>}
+      {status === 'memuat' && (
+        <div className="info">
+          <div className="hasil-kepala"><MaskotMata /></div>
+          <strong>Menyalakan kamera…</strong>
+        </div>
+      )}
       {status === 'gagal' && (
         <div className="info" role="alert">
+          <div className="hasil-kepala"><MaskotMata /></div>
           <strong>Kamera belum bisa dipakai</strong>
           <p>Izinkan Kamera di pengaturan situs, lalu coba lagi.</p>
           <button type="button" className="btn" onClick={buka}>Coba lagi</button>
@@ -267,10 +274,18 @@ export default function Camera({ jumlah, onSelesai, kolase }) {
       {tampilan}
       {layarPutih && <div className="flash-layar" aria-hidden="true" />}
       {kolase && status === 'siap' && <p role="status"><strong>Foto {Math.min(photos.length + 1, jumlah)} dari {jumlah}</strong></p>}
-      <Pills label="Timer" options={[3, 5, 10].map((v) => ({ value: v, text: `${v} dtk` }))} isOn={(v) => v === timer} onPick={setTimer} />
-      <Pills label="Bunyi" options={[{ value: 'bip', text: 'Bunyi bip' }]} isOn={() => bip} onPick={() => setBip(!bip)} />
+      <div className="kartu lembut-peri kartu-bento">
+        <div className="kartu-kepala mint">
+          <span>Atur timer</span>
+          <span>{jumlah} foto</span>
+        </div>
+        <div className="kartu-isi">
+          <Pills label="Timer" options={[3, 5, 10].map((v) => ({ value: v, text: `${v} dtk` }))} isOn={(v) => v === timer} onPick={setTimer} />
+          <Pills label="Bunyi" options={[{ value: 'bip', text: 'Bunyi bip' }]} isOn={() => bip} onPick={() => setBip(!bip)} />
+        </div>
+      </div>
       <div className="bar">
-        <button type="button" className="btn utama" disabled={status !== 'siap' || sedang || ganti} onClick={mulai}>Jepret</button>
+        <button type="button" className="btn utama" disabled={status !== 'siap' || sedang || ganti} onClick={mulai}>Jepret <span aria-hidden="true">↗</span></button>
         <button type="button" className="btn" onClick={ulang}>Ulang</button>
       </div>
     </>

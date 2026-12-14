@@ -3,7 +3,9 @@ import Link from 'next/link';
 export default function Header({ langkah }) {
   return (
     <header className="header">
-      <Link href="/" className="logo">fotoin<span>.</span></Link>
+      <Link href="/" className="logo">
+        fotoin<span>.</span>
+      </Link>
       {langkah && (
         <ol className="langkah">
           {['Jepret', 'Edit', 'Simpan'].map((t, i) => (
@@ -13,7 +15,9 @@ export default function Header({ langkah }) {
           ))}
         </ol>
       )}
-      <Link href="/" className="keluar">Keluar</Link>
+      <Link href={langkah ? '/' : '/mode'} className="keluar">
+        {langkah ? '← Keluar' : 'Mulai ↗'}
+      </Link>
     </header>
   );
 }

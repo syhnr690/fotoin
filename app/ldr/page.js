@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 import Camera from '@/components/Camera';
 import Pills from '@/components/Pills';
 import Strip from '@/components/Strip';
+import { MaskotLdr, MaskotMata } from '@/components/ToonMascot';
 import { FRAMES } from '@/lib/frames';
 import { PEMBAYARAN_AKTIF } from '@/lib/config';
 
@@ -25,17 +26,32 @@ export default function LdrKiri() {
       <main>
         {!kamera ? (
           <>
-            <h1>Pilih frame dulu</h1>
+            <div className="hasil-kepala">
+              <MaskotLdr />
+              <h1>Pilih frame dulu</h1>
+            </div>
             <Strip data={{ photos: kosong, partner: kosong, frame, filter: 'Normal', stickers: [], caption: 'jauh tapi bareng' }} />
-            <div className="kartu">
-              <Pills label="Frame" options={pilihan.map((f) => ({ value: f.id, text: f.nama }))} isOn={(v) => v === frame} onPick={setFrame} />
-              <p>Frame bisa diganti lagi setelah fotonya jadi.</p>
-              <button type="button" className="btn utama" onClick={() => setKamera(true)}>Lanjut ke kamera</button>
+            <div className="kartu lembut-peri kartu-bento">
+              <div className="kartu-kepala">
+                <span>Atur frame LDR</span>
+                <span>Sisi kiri</span>
+              </div>
+              <div className="kartu-isi">
+                <Pills label="Frame" options={pilihan.map((f) => ({ value: f.id, text: f.nama }))} isOn={(v) => v === frame} onPick={setFrame} />
+                <p>Frame bisa diganti lagi setelah fotonya jadi.</p>
+                <button type="button" className="btn utama penuh" onClick={() => setKamera(true)}>
+                  <span>Lanjut ke kamera</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
             </div>
           </>
         ) : (
           <>
-            <h1>Giliran kamu, sisi kiri</h1>
+            <div className="hasil-kepala">
+              <MaskotMata />
+              <h1>Giliran kamu, sisi kiri</h1>
+            </div>
             <Camera jumlah={JUMLAH} kolase={{ frame, sisi: 'kiri', lain: null }} onSelesai={(photos) => {
               try {
                 sessionStorage.setItem('fotoin-ldr', JSON.stringify(photos));

@@ -9,6 +9,7 @@ import { getFrame } from '@/lib/frames';
 import { load } from '@/lib/store';
 import { PEMBAYARAN_AKTIF } from '@/lib/config';
 import { unduhPng } from '@/lib/unduhStrip';
+import { MaskotMata } from '@/components/ToonMascot';
 
 export default function Hasil() {
   const router = useRouter();
@@ -49,18 +50,29 @@ export default function Hasil() {
     <>
       <Header langkah={3} />
       <main>
-        <h1>Strip kamu jadi!</h1>
+        <div className="hasil-kepala">
+          <MaskotMata />
+          <h1>Strip kamu jadi!</h1>
+        </div>
         <Strip data={data} onReady={siap} />
-        {sudahUnduh && (
-          <p role="status">Strip otomatis diunduh. Kalau belum masuk, klik <strong>Unduh PNG</strong>.</p>
-        )}
-        <div className="baris">
-          <button type="button" className="btn utama" disabled={!dataUrl} onClick={unduh}>Unduh PNG</button>
-          <button type="button" className="btn" disabled={!dataUrl} onClick={() => window.print()}>Cetak</button>
-          {bisaBagikan && <button type="button" className="btn" onClick={() => navigator.share({ files: [file] }).catch(() => {})}>Bagikan</button>}
-          <Link className="btn" href="/simpan">Simpan ke folder</Link>
-          <Link className="btn" href="/hias">Edit lagi</Link>
-          <Link className="btn" href="/mode">Foto lagi</Link>
+        <div className="kartu lembut-peri kartu-bento">
+          <div className="kartu-kepala mint">
+            <span>Strip siap!</span>
+            <span>PNG</span>
+          </div>
+          <div className="kartu-isi">
+            {sudahUnduh && (
+              <p role="status">Strip otomatis diunduh. Kalau belum masuk, klik <strong>Unduh PNG</strong>.</p>
+            )}
+            <div className="baris">
+              <button type="button" className="btn utama" disabled={!dataUrl} onClick={unduh}>Unduh PNG <span aria-hidden="true">↗</span></button>
+              <button type="button" className="btn" disabled={!dataUrl} onClick={() => window.print()}>Cetak</button>
+              {bisaBagikan && <button type="button" className="btn" onClick={() => navigator.share({ files: [file] }).catch(() => {})}>Bagikan</button>}
+              <Link className="btn lemon" href="/simpan">Simpan ke folder <span aria-hidden="true">↗</span></Link>
+              <Link className="btn" href="/hias">Edit lagi</Link>
+              <Link className="btn" href="/mode">Foto lagi</Link>
+            </div>
+          </div>
         </div>
       </main>
     </>
