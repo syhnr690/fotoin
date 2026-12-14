@@ -71,9 +71,21 @@ Link LDR berlaku `MASA_LINK_JAM` jam (`lib/config.js`); file lama belum dihapus 
 ## Simpan ke Google Drive (nickname + PIN)
 
 Halaman `/simpan`: user isi nickname + PIN, strip jadi disimpan ke subfolder bernama nickname
-di dalam folder induk Drive. Nickname baru otomatis dibuatkan folder (hash PIN disimpan di properti
-folder); nickname yang sudah ada harus PIN-nya cocok. Nickname tidak membedakan huruf besar/kecil.
+di dalam folder induk Drive (`1GNuXAFnDuWyoUQGcqNe6aEI_TmCR_BDP`). Nickname baru otomatis dibuatkan folder;
+nickname yang sudah ada harus PIN-nya cocok. Nickname tidak membedakan huruf besar/kecil.
 Tanpa env di bawah, file ditulis ke `.simpan-data/` (lokal saja, diabaikan git).
+
+### Opsi 1 (Termudah): Google Apps Script sebagai API
+
+1. Buka https://script.google.com menggunakan akun Google pemilik folder Drive.
+2. Buat project baru, salin isi file `apps-script/Code.gs` ke editor.
+3. Klik **Deploy > New deployment > Web app**:
+   - **Execute as**: `Me`
+   - **Who has access**: `Anyone`
+4. Salin Web App URL (`https://script.google.com/macros/s/.../exec`), lalu isi env `APPS_SCRIPT_URL` di `.env.local` atau hosting/Vercel.
+5. (Opsional) Tambahkan Script Property `APPS_SCRIPT_SECRET` di Apps Script dan samakan dengan env `APPS_SCRIPT_SECRET`.
+
+### Opsi 2: Env Google OAuth langsung
 
 Env yang dibutuhkan di Vercel (dan `.env.local` kalau mau tes Drive dari lokal):
 

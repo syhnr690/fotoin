@@ -1,16 +1,19 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import Header from '@/components/Header';
 import Strip from '@/components/Strip';
 import Hiasan from '@/components/Hiasan';
 import { ambilSesi } from '@/lib/ldrClient';
+import { unduhPng } from '@/lib/unduhStrip';
 
 export default function LdrHasil() {
   const { kode } = useParams();
   const [sesi, setSesi] = useState(undefined);
-  const [file, setFile] = useState(null);
+  const [dataUrl, setDataUrl] = useState('');
+  const [sudahUnduh, setSudahUnduh] = useState(false);
+  const sudahAuto = useRef(false);
   const [pilih, setPilih] = useState({}); // hanya yang diubah user; sisanya default (frame dari sesi)
   const hias = { frame: sesi?.frame || 'klasik', filter: 'Normal', stickers: ['Bintang', 'Hati'], caption: 'jauh tapi bareng', ...pilih };
   const ubah = (patch) => setPilih((h) => {
@@ -37,13 +40,17 @@ export default function LdrHasil() {
     return () => { batal = true; clearTimeout(t); };
   }, [kode]);
 
-  const siap = (c) => c.toBlob((b) => setFile(new File([b], 'fotoin-ldr.png', { type: 'image/png' })), 'image/png');
+  const siap = (c) => {
+    const url = c.toDataURL('image/png');
+    setDataUrl(url);
+    if (!sudahAuto.current) {
+      sudahAuto.current = true;
+      unduhPng(url, 'fotoin-ldr.png');
+      setSudahUnduh(true);
+    }
+  };
   function unduh() {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(file);
-    a.download = file.name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    unduhPng(dataUrl, 'fotoin-ldr.png');
   }
 
   if (sesi === undefined) return <><Header /><main><p role="status">Memuat...</p></main></>;
@@ -70,10 +77,13 @@ export default function LdrHasil() {
       <main>
         <h1>Strip berdua jadi!</h1>
         <Strip data={{ photos: sesi.kiri, partner: sesi.kanan, ...hias }} onReady={siap} />
+        {sudahUnduh && (
+          <p role="status">Strip otomatis diunduh. Kalau ubah edit, klik <strong>Unduh PNG</strong> lagi.</p>
+        )}
         <Hiasan data={hias} ubah={ubah} />
         <div className="baris">
-          <button type="button" className="btn utama" disabled={!file} onClick={unduh}>Unduh PNG</button>
-          <button type="button" className="btn" disabled={!file} onClick={() => window.print()}>Cetak</button>
+          <button type="button" className="btn utama" disabled={!dataUrl} onClick={unduh}>Unduh PNG</button>
+          <button type="button" className="btn" disabled={!dataUrl} onClick={() => window.print()}>Cetak</button>
           <Link className="btn" href={`/simpan?ldr=${kode}`}>Simpan ke folder</Link>
           <Link className="btn" href="/mode">Foto lagi</Link>
         </div>
